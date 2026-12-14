@@ -176,7 +176,7 @@ const Nav = () => {
         onClick={() => setMenuOpen((o) => !o)}
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
-        className="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-2xl cursor-pointer shadow-md bg-white/90 text-[#111e6d] transition-colors"
+        className="md:hidden w-11 backdrop-blur-3xl h-11 rounded-xl flex items-center justify-center text-2xl cursor-pointer shadow-md bg-white/90 text-[#111e6d] transition-colors"
       >
         {menuOpen ? <FiX /> : <FiMenu />}
       </button>

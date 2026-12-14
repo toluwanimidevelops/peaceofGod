@@ -295,7 +295,7 @@ const EventDetails = () => {
             <p className="text-sm text-gray-500 font-primary mt-1">
               Featured guests and ministers expected at this event.
             </p>
-            <div className="flex gap-4 overflow-x-auto pb-3 mt-5">
+            <div className="flex flex-wrap gap-4 overflow-x-auto pb-3 mt-5">
               {event.guests.map((guest) => (
                 <div
                   key={guest.id}

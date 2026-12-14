@@ -69,7 +69,7 @@ const AplaceForYou = () => {
       <div className="w-full min-h-screen px-6 md:px-12 text-center py-25 bg-linear-to-br from-[#101e6d] to-[#154284] overflow-hidden">
         {/* Title handles its own animation */}
         <Title
-          mainText={"POG IS A PLACE FOR YOU AND YOUR FAMILY"}
+          mainText={"PGAPM IS A PLACE FOR YOU AND YOUR FAMILY"}
           textColor="text-white max-w-3xl mx-auto"
         />
         <motion.p

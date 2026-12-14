@@ -6,7 +6,7 @@ import { MdOndemandVideo } from "react-icons/md";
 import { NavLink, useLocation } from "react-router-dom";
 
 const links = [
-  { name: "Online", link: "/online", icon: <MdOndemandVideo /> },
+  { name: "Online", link: "/sermon", icon: <MdOndemandVideo /> },
   { name: "Home", link: "/" },
   { name: "Who We Are", link: "/about" },
   { name: "Expression", link: "/location" },

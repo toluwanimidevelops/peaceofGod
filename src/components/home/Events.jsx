@@ -63,7 +63,7 @@ const Events = () => {
       >
         <div className="text-center">
           {/* Title handles its own animation */}
-          <Title mainText={"Past Events At"} specialTextwithGradient={"POG"} />
+          <Title mainText={"Past Events At"} specialTextwithGradient={"PGAPM"} />
           <motion.p
             {...inView}
             variants={fadeUp}

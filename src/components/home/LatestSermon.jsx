@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import { fetchSermons } from "../../utils/youtube";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -27,6 +29,22 @@ const pop = {
 };
 
 const LatestSermon = () => {
+  const [video, setVideo] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    fetchSermons()
+      .then((data) => {
+        // live stream first, otherwise the newest video that isn't just scheduled
+        setVideo(
+          data.find((v) => v.isLive) || data.find((v) => !v.isUpcoming) || null,
+        );
+      })
+      .catch(() => setVideo(null))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-[#1a699c] w-full min-h-125 flex max-md:flex-col justify-center items-center overflow-hidden">
@@ -69,13 +87,35 @@ const LatestSermon = () => {
           </motion.div>
         </div>
 
+        {/* right side: latest live / latest upload, autoplays (muted) on scroll */}
         <motion.div
-          className="flex-1 md:min-h-125 max-md:w-full max-md:min-h-60 bg-black"
+          className="relative flex-1 md:min-h-125 max-md:w-full max-md:aspect-video bg-black"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          onViewportEnter={() => setInView(true)}
+          viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-        />
+        >
+          {(loading || !inView) && (
+            <div className="absolute inset-0 animate-pulse bg-white/10" />
+          )}
+
+          {!loading && inView && video && (
+            <iframe
+              className="absolute inset-0 h-full w-full border-0"
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&autoplay=1&mute=1&playsinline=1`}
+              title={video.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+          )}
+
+          {!loading && !video && (
+            <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-white/70">
+              Couldn't load the latest sermon right now.
+            </p>
+          )}
+        </motion.div>
       </div>
     </MotionConfig>
   );

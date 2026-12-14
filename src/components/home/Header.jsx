@@ -54,12 +54,12 @@ const Header = () => {
             <h1 className="font-primary leading-none text-white text-[60px] max-md:text-[30px] font-bold">
               <span className="block overflow-hidden pb-1">
                 <motion.span variants={lineReveal} className="block">
-                  Making
+                 You
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-1">
                 <motion.span variants={lineReveal} className="block">
-                  Greatness Common
+                  Must Be Born Again
                 </motion.span>
               </span>
             </h1>

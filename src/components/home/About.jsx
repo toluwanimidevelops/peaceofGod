@@ -59,8 +59,8 @@ const About = () => {
           <Title
             subtext={"Who We Are"}
             mainText={"Welcome To"}
-            breakedText={"The Elevation Church"}
-            specialTextwithGradient={"POG"}
+            breakedText={"Peace of Apostolic and Prophetic Ministries"}
+            specialTextwithGradient={"PGAPM"}
           />
 
           <motion.p

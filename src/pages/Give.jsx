@@ -143,7 +143,7 @@ const Give = () => {
       </div>
 
       <div className="py-10 px-6 md:px-12 bg-[#1a699c]">
-        <h1 className="text-center text-5xl font-bold font-primary text-white">
+        <h1 className="text-center text-5xl max-md:text-xl font-bold font-primary text-white">
           Ways To Give
         </h1>
         <p className="text-center text-lg max-md:text-md  font-primary font-medium text-white pt-10 max-md:pt-5 max-w-lg mx-auto ">

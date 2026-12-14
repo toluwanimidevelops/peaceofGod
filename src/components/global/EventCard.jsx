@@ -13,7 +13,7 @@ const EventCard = ({ data, isPresent }) => {
           className="w-full h-50 rounded-xl object-center object-cover"
         />
         {/* Title */}
-        <div className="flex w-full justify-between items-start gap-20 text-[#1e1e1e]">
+        <div className="flex w-full justify-between items-start gap-5 text-[#1e1e1e]">
           <h1 className=" flex-1 max-sm:text-xl text-2xl  font-secondary font-bold">
             {data.title}
           </h1>

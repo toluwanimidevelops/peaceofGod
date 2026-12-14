@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import data from "../../assets/data";
 import Button from "./Button";
+import MobileMenu from "./MobileMenu.jsx";
 import { MdOndemandVideo } from "react-icons/md";
+import { FiMenu, FiX } from "react-icons/fi";
 import { NavLink, useLocation } from "react-router-dom";
 
 const links = [
@@ -32,7 +34,30 @@ const itemVariants = {
 const Nav = () => {
   const [scrolled, setScrolled] = useState(false);
   const [onLight, setOnLight] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+
+  // Close the mobile menu on route change
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  // Close the mobile menu if the screen grows to desktop size
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Stop the page behind from scrolling while the menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     let frame = null;
@@ -72,18 +97,20 @@ const Nav = () => {
     };
   }, [pathname]);
 
-  // Nav container: nothing until scrolled, then blur + border (light tint over white sections)
-  const navStyle = !scrolled
-    ? "bg-transparent backdrop-blur-none border-transparent"
-    : onLight
-      ? "bg-white/40 backdrop-blur-md border-black/10"
-      : "bg-transparent backdrop-blur-md border-[#c5d51a]/40";
+  // Nav container: solid white while the mobile menu is open; otherwise
+  // nothing until scrolled, then blur + border (light tint over white sections)
+  const navStyle = menuOpen
+    ? "bg-white backdrop-blur-none border-black/10"
+    : !scrolled
+      ? "bg-transparent backdrop-blur-none border-transparent"
+      : onLight
+        ? "bg-white/40 backdrop-blur-md border-black/10"
+        : "bg-transparent backdrop-blur-md border-[#c5d51a]/40";
 
   // Full class strings so Tailwind can detect them (faded black instead of pure black)
   const idleText = onLight ? "text-black/80" : "text-white";
   const activeText = onLight ? "text-blue-500" : "text-[#c5d51a]";
   const hoverText = onLight ? "hover:text-blue-500" : "hover:text-[#c5d51a]";
-  const mobileLinks = ["Home", "Who We Are", "Events", "Give"];
 
   return (
     <motion.div
@@ -101,19 +128,17 @@ const Nav = () => {
         <img src={data.Logo} alt="" />
       </motion.div>
 
-      {/* Links */}
+      {/* Desktop links */}
       <motion.ul
         variants={listVariants}
         initial="hidden"
         animate="show"
-        className="flex max-md:hidden gap-7 max-lg:gap-5   justify-center items-center"
+        className="flex max-md:hidden gap-7 max-lg:gap-5 justify-center items-center"
       >
         {links.map((e) => (
           <motion.li
-            key={e.link}
-            className={
-              mobileLinks.includes(e.name) ? "max-md:flex" : "max-[1000px]:hidden"
-            }
+            key={e.link + e.name}
+            className="max-[1000px]:hidden"
             variants={itemVariants}
             whileHover={{ y: -2 }}
           >
@@ -121,7 +146,7 @@ const Nav = () => {
               to={e.link}
               end={e.link === "/"}
               className={({ isActive }) =>
-                `flex justify-center font-semibold max-md:font-normal gap-2 items-center transition-colors duration-300 ${hoverText} ${
+                `flex justify-center font-semibold gap-2 items-center transition-colors duration-300 ${hoverText} ${
                   isActive ? activeText : idleText
                 }`
               }
@@ -133,7 +158,7 @@ const Nav = () => {
         ))}
       </motion.ul>
 
-      {/* Button */}
+      {/* Desktop button */}
       <motion.div
         className="max-md:hidden"
         initial={{ opacity: 0, x: 20 }}
@@ -144,6 +169,22 @@ const Nav = () => {
       >
         <Button title="Testimony" textColor="text-white" />
       </motion.div>
+
+      {/* Mobile toggle */}
+      <button
+        type="button"
+        onClick={() => setMenuOpen((o) => !o)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        className="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-2xl cursor-pointer shadow-md bg-white/90 text-[#111e6d] transition-colors"
+      >
+        {menuOpen ? <FiX /> : <FiMenu />}
+      </button>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {menuOpen && <MobileMenu onNavigate={() => setMenuOpen(false)} />}
+      </AnimatePresence>
     </motion.div>
   );
 };

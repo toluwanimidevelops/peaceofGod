@@ -24,12 +24,12 @@ const Footer = () => {
     {
       title: "Quick Links",
       items: [
-        { name: "Who We Are", href: "#" },
-        { name: "Our Expressions", href: "#" },
-        { name: "Give", href: "#" },
-        { name: "Testimonies", href: "#" },
-        { name: "Events", href: "#" },
-        { name: "Articles", href: "#" },
+        { name: "Who We Are", href: "/about" },
+        { name: "Our Expressions", href: "/location" },
+        { name: "Give", href: "/give" },
+        { name: "Testimonies", href: "/testimonies" },
+        { name: "Events", href: "/event" },
+        { name: "Articles", href: "/blogs" },
       ],
     },
     {
@@ -42,9 +42,9 @@ const Footer = () => {
     {
       title: "Media",
       items: [
-        { name: "Watch Live", href: "#" },
-        { name: "Sermons", href: "#" },
-        { name: "Media", href: "#" },
+        { name: "Watch Live", href: "/sermon" },
+        { name: "Sermons", href: "/sermon" },
+        { name: "Media", href: "/gallery" },
       ],
     },
   ];
@@ -64,7 +64,7 @@ const Footer = () => {
         </div>
 
         <motion.div
-          className="max-w-full pt-15 mx-auto"
+          className="max-w-full relative z-3 pt-15 mx-auto"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -94,15 +94,14 @@ const Footer = () => {
                   <ul className="flex flex-col gap-5 list-none">
                     {link.items.map((item, itemIndex) => (
                       <li key={itemIndex}>
-                        {item.name && item.href && (
+                        {item.href ? (
                           <Link
                             to={item.href}
                             className="inline-block text-base cursor-pointer text-white/80 font-secondary hover:text-white hover:translate-x-1 transition-all duration-300"
                           >
                             {item.name}
                           </Link>
-                        )}
-                        {item.name && !item.href && (
+                        ) : (
                           <p className="text-base text-white/80 font-secondary">
                             {item.name}
                           </p>
@@ -128,7 +127,7 @@ const Footer = () => {
 
         <img
           src={data.Logo}
-          className="w-100 absolute opacity-5 bottom-0 right-0"
+          className="w-100 absolute opacity-5 z-1 bottom-0 right-0"
           alt=""
           aria-hidden="true"
         />

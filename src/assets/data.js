@@ -184,7 +184,8 @@ import Video3 from "./185.mp4";
 import Video4 from "./186.mp4";
 import Video5 from "./187.mp4";
 import Video6 from "./182.mp4";
-
+import FirstBank from "./firstbank.svg";
+import GtBank from "./gtbank.svg";
 import Logo from "./logo.png";
 export default {
   Logo,
@@ -194,6 +195,8 @@ export default {
   Image4,
   Image5,
   Image6,
+  FirstBank,
+  GtBank,
   Image7,
   Image8,
   Image9,

@@ -17,9 +17,11 @@ import EventDetails from "./pages/EventDetails";
 import Location from "./pages/Location";
 import Give from "./pages/Give";
 import Gallery from "./pages/Gallery";
+import ScrollToTop from "./components/global/ScrolltoTop";
 const App = () => {
   return (
     <>
+      <ScrollToTop />
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
